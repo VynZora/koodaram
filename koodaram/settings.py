@@ -77,8 +77,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'koodaram.wsgi.application'
 
-USE_SQLITE = os.environ.get("USE_SQLITE", "False").lower() == "true"
-DATABASE_URL = os.environ.get("DATABASE_URL")
+USE_SQLITE = False
+
+DATABASE_URL = "postgresql://koodaram_user:npg_UDLV7dhPQq4b@ep-gentle-salad-bdm5g4o0-pooler.c-8.us-east-2.aws.neon.tech/koodram?sslmode=require"
 
 if USE_SQLITE:
     DATABASES = {
@@ -87,8 +88,7 @@ if USE_SQLITE:
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
-
-elif DATABASE_URL:
+else:
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
@@ -96,10 +96,6 @@ elif DATABASE_URL:
             ssl_require=True,
         )
     }
-
-else:
-    raise ValueError("DATABASE_URL is missing and SQLite is disabled.")
-
 # PASSWORD VALIDATION
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},

@@ -1,5 +1,5 @@
 {% extends 'frontend/base.html' %}
-{% load static text_extras %}
+{% load static text_extras cloud %}
 
 {% block title %}Munnar Camping & Glamping | Koodaram Nature Camp{% endblock %}
 {% block meta_description %}Experience the best camping in Munnar at Koodaram Nature Camp. Enjoy tent stays, campfire, trekking & scenic views near Pothamedu.{% endblock %}
@@ -548,7 +548,7 @@
                             <a href="{% url 'camping_package_single' package.slug %}" data-cursor-text="View">
                                 <figure>
                                     {% if package.main_image %}
-                                    <img src="{{ package.main_image.url }}" alt="{{ package.name }}">
+                                    <img src="{{ package.main_image.url|optimized:700 }}" alt="{{ package.name }}" loading="lazy">
                                     {% else %}
                                     <img src="{% static 'images/service-image-royal-1.jpg' %}" alt="{{ package.name }}">
                                     {% endif %}
@@ -804,7 +804,7 @@
                         <a href="{% url 'activity_single' activity.slug %}" data-cursor-text="View">
                             <figure>
                                 {% if activity.image %}
-                                <img src="{{ activity.image.url }}" alt="{{ activity.title }}">
+                                <img src="{{ activity.image.url|optimized:600 }}" alt="{{ activity.title }}" loading="lazy">
                                 {% else %}
                                 <img src="{% static 'images/trip-image-royal-1.jpg' %}" alt="{{ activity.title }}">
                                 {% endif %}
@@ -1680,7 +1680,7 @@
                     <!-- Full Bleed Image Header -->
                     <div class="card-image-header">
                         {% if package.main_image %}
-                        <img src="{{ package.main_image.url }}" alt="{{ package.name }}">
+                        <img src="{{ package.main_image.url|optimized:600 }}" alt="{{ package.name }}" loading="lazy">
                         {% else %}
                         <img src="{% static 'images/trip-image-royal-1.jpg' %}" alt="{{ package.name }}">
                         {% endif %}
@@ -1821,7 +1821,7 @@
                                             <div class="author-image-royal">
                                                 <figure class="image-anime">
                                                     {% if testimonial.image %}
-                                                    <img src="{{ testimonial.image.url }}" alt="{{ testimonial.name }}">
+                                                    <img src="{{ testimonial.image.url|optimized:120 }}" alt="{{ testimonial.name }}" loading="lazy">
                                                     {% else %}
                                                     <img src="{% static 'images/author-1.jpg' %}"
                                                         alt="{{ testimonial.name }}">
@@ -2013,7 +2013,7 @@
                     <div class="post-featured-image-royal">
                         <a href="{% url 'blog_single' post.slug %}" data-cursor-text="View">
                             <figure class="image-anime">
-                                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                                <img src="{{ post.image.url|optimized:700 }}" alt="{{ post.title }}" loading="lazy">
                             </figure>
                         </a>
                     </div>

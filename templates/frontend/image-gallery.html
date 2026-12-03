@@ -1,6 +1,6 @@
 {% extends 'frontend/base.html' %}
 {% load static %}
-
+{% load cloud %}
 {% block title %}Munnar Camping Gallery | Koodaram Nature Camp Views{% endblock %}
 {% block meta_description %}Explore stunning photos of camping in Munnar, misty mountains, campfires, tents & scenic views at Koodaram Nature Camp.{% endblock %}
 {% block page_header_style %}
@@ -55,11 +55,11 @@
             {% for image in gallery_images %}
             <div class="col-lg-4 col-md-6 gallery-item-box cat-{{ image.category.id }}">
                 <div class="gallery-item wow fadeInUp">
-                    <a href="{{ image.image.url }}" data-cursor-text="View">
-                        <figure class="image-anime">
-                            <img src="{{ image.image.url }}" alt="{{ image.title|default:image.category.name }}">
-                        </figure>
-                    </a>
+                    <a href="{{ image.image.url|optimized:1600 }}" data-cursor-text="View">
+    <figure class="image-anime">
+        <img src="{{ image.image.url|optimized:700 }}" alt="{{ image.title|default:image.category.name }}" loading="lazy">
+    </figure>
+</a>
                 </div>
             </div>
             {% empty %}

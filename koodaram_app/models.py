@@ -1,6 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
-from .utils.image_optimizer import optimize_image
+
 
 # class TeamMember(models.Model):
 #     name = models.CharField(max_length=100)  
@@ -16,15 +16,6 @@ class OptimizedImageModel(models.Model):
 
     class Meta:
         abstract = True
-
-    def save(self, *args, **kwargs):
-        super().save(*args, **kwargs)
-        for field in self.image_fields:
-            image_field = getattr(self, field, None)
-            if image_field and hasattr(image_field, "path"):
-                optimize_image(image_field.path)
-
-
 class CampingPackage(OptimizedImageModel):
     image_fields = ["main_image"]
 

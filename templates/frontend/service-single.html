@@ -1,12 +1,12 @@
 {% extends 'frontend/base.html' %}
 {% load static %}
-
+{% load cloud %}
 {% block title %}Service Details | Koodaram{% endblock %}
 {% block meta_description %}Koodaram Service Details page.{% endblock %}
 {% block page_header_style %}
 <style>
     .page-header {
-        background-image: url('{{ package.main_image.url }}');
+        background-image: url('{{ package.main_image.url|optimized:1600 }}');
     }
 
     /* Premium Styling for Facilities and Included Items */
@@ -310,7 +310,7 @@
                         <!-- Page Single Image Start -->
                         <div class="page-single-image">
                             <figure class="image-anime reveal">
-                                <img src="{{ package.main_image.url }}" alt="{{ package.name }}">
+                                <img src="{{ package.main_image.url|optimized:900 }}" alt="{{ package.name }}">
                             </figure>
                         </div>
                         <!-- Page Single Image End -->

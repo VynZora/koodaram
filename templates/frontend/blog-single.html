@@ -1,12 +1,12 @@
 {% extends 'frontend/base.html' %}
 {% load static %}
-
+{% load cloud %}
 {% block title %}Blog Details | Koodaram{% endblock %}
 {% block meta_description %}Koodaram Blog Details page.{% endblock %}
 {% block page_header_style %}
 <style>
     .page-header {
-        background-image: url('{{ blog.image.url }}');
+        background-image: url('{{ blog.image.url|optimized:1600 }}');
     }
 </style>
 {% endblock %}
@@ -42,7 +42,7 @@
                     <!-- Post Featured Image Start -->
                     <div class="post-image">
                         <figure class="image-anime reveal">
-                            <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+                            <img src="{{ blog.image.url|optimized:1200 }}" alt="{{ blog.title }}">
                         </figure>
                     </div>
                     <!-- Post Featured Image Start -->

@@ -1,6 +1,6 @@
 {% extends 'frontend/base.html' %}
 {% load static %}
-
+{% load cloud %}
 {% block title %}Munnar Camping Blog | Travel Tips & Guides{% endblock %}
 {% block meta_description %}Read expert tips on camping in Munnar, travel guides, glamping ideas & weekend getaway inspiration from Koodaram.{% endblock %}
 {% block page_header_style %}
@@ -45,7 +45,7 @@
                         <div class="post-featured-image">
                             <a href="{% url 'blog_single' post.slug %}" data-cursor-text="View">
                                 <figure class="image-anime">
-                                    <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                                    <img src="{{ post.image.url|optimized:700 }}" alt="{{ post.title }}" loading="lazy">
                                 </figure>
                             </a>
                         </div>

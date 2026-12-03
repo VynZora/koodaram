@@ -1,6 +1,6 @@
 {% extends 'frontend/base.html' %}
 {% load static %}
-
+{% load cloud %}
 {% block title %}Munnar Camping Packages | Tent Stay with Campfire{% endblock %}
 {% block meta_description %}Choose Munnar camping packages with tent stay, campfire, trekking, dinner & breakfast. Perfect for couples, families & groups.{% endblock %}
 {% block page_header_style %}
@@ -47,7 +47,7 @@
                         <div class="service-item-image">
                             <a href="{% url 'camping_package_single' package.slug %}" data-cursor-text="View">
                                 <figure>
-                                    <img src="{{ package.main_image.url }}" alt="{{ package.name }}">
+                                    <img src="{{ package.main_image.url|optimized:700 }}" alt="{{ package.name }}" loading="lazy">
                                 </figure>
                             </a>
                         </div>
@@ -221,7 +221,7 @@
                             <a href="{% url 'activity_single' activity.slug %}" data-cursor-text="View">
                                 <figure>
                                     {% if activity.image %}
-                                    <img src="{{ activity.image.url }}" alt="{{ activity.title }}">
+                                    <img src="{{ activity.image.url|optimized:600 }}" alt="{{ activity.title }}" loading="lazy">
                                     {% else %}
                                     <img src="{% static 'images/trip-image-royal-1.jpg' %}" alt="{{ activity.title }}">
                                     {% endif %}

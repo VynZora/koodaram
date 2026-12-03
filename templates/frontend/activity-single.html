@@ -1,13 +1,13 @@
 {% extends 'frontend/base.html' %}
 {% load static %}
-
+{% load cloud %}
 {% block title %}Trip Details | Koodaram{% endblock %}
 {% block meta_description %}Koodaram Trip Details page.{% endblock %}
 {% block page_header_style %}
 <style>
     .page-header {
         {% if activity.image %}
-        background-image: url('{{ activity.image.url }}');
+        background-image: url('{{ activity.image.url|optimized:1600 }}');
         {% else %}
         background-image: url('{% static "images/new/adventure.webp" %}');
         {% endif %}
@@ -354,7 +354,7 @@
                         <div class="page-single-image">
                             <figure class="image-anime reveal">
                                 {% if activity.image %}
-                                    <img src="{{ activity.image.url }}" alt="{{ activity.title }}">
+                                    <img src="{{ activity.image.url|optimized:900 }}" alt="{{ activity.title }}">
                                 {% else %}
                                     <img src="{% static 'images/trip-image-1.jpg' %}" alt="Default Image">
                                 {% endif %}

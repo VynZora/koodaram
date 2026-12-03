@@ -1,6 +1,6 @@
 {% extends 'frontend/base.html' %}
 {% load static %}
-
+{% load cloud %}
 {% block title %}About Koodaram | Premium Camping in Munnar Hills{% endblock %}
 {% block meta_description %}Discover Koodaram Nature Camp in Munnar offering premium tent stays, adventure camping & unforgettable experiences in the hills.{% endblock %}
 {% block page_header_style %}
@@ -1051,7 +1051,7 @@
                             <a href="{% url 'camping_package_single' package.slug %}" data-cursor-text="View">
                                 <figure>
                                     {% if package.main_image %}
-                                    <img src="{{ package.main_image.url }}" alt="{{ package.name }}">
+                                    <img src="{{ package.main_image.url|optimized:800 }}" alt="{{ package.name }}">
                                     {% else %}
                                     <img src="{% static 'images/service-image-royal-1.jpg' %}" alt="{{ package.name }}">
                                     {% endif %}
@@ -1192,7 +1192,7 @@
                                             <div class="author-image">
                                                 <figure class="image-anime">
                                                     {% if testimonial.image %}
-                                                    <img src="{{ testimonial.image.url }}" alt="{{ testimonial.name }}">
+                                                    <img src="{{ testimonial.image.url|optimized:150 }}" alt="{{ testimonial.name }}">
                                                     {% else %}
                                                     <img src="{% static 'images/author-1.jpg' %}"
                                                         alt="{{ testimonial.name }}">

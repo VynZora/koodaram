@@ -327,9 +327,11 @@
 <!-- Hero Section Start -->
 <div class="hero-royal bg-section-royal dark-section parallaxie">
 
-    <div class="hero-video-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;">
-        <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
-            <source src="{% static 'heros.mp4' %}" type="video/mp4">
+        <div class="hero-video-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;">
+        <video autoplay muted loop playsinline preload="auto"
+               poster="https://res.cloudinary.com/i9rovthj/video/upload/so_0,f_auto,q_auto/heros.jpg"
+               style="width: 100%; height: 100%; object-fit: cover;">
+            <source src="https://res.cloudinary.com/i9rovthj/video/upload/f_auto,q_auto:eco,w_1280/heros.mp4" type="video/mp4">
         </video>
         <div class="video-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); z-index: 1; pointer-events: none;"></div>
     </div>
@@ -1898,15 +1900,15 @@
 <!-- Our Testimonials Section End -->
 <!-- Video Section Start -->
 <div class="koodaram-video-section">
-    <video autoplay muted loop playsinline preload="auto">
-        <source src="{% static 'home_video.mp4' %}" type="video/mp4">
-    </video>
-
+    <video autoplay muted loop playsinline preload="metadata"
+       poster="https://res.cloudinary.com/i9rovthj/video/upload/so_0,f_auto,q_auto/heros.jpg">
+    <source src="https://res.cloudinary.com/i9rovthj/video/upload/f_auto,q_auto:eco,w_1280/heros.mp4" type="video/mp4">
+</video>
     <div class="koodaram-video-overlay-content">
         <div class="section-title">
             <h2 class="text-effect" data-cursor="-opaque">Experience the Wild,<br>Like Never Before</h2>
         </div>
-        <a href={% url "booking" %} class="btn-default-royal">Book Your Stay</a>
+        <a href="{% url 'booking' %}" class="btn-default-royal">Book Your Stay</a>
     </div>
 </div>
 <!-- Video Section End -->
